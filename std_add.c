@@ -6,8 +6,12 @@ void add_student(SLL **ptr)
     SLL *new, *last, *temp;
     int roll;
     new = malloc(sizeof(SLL));
+    if(new==NULL){
+    printf("Memory allocation failed\n");
+    return;
+}
     printf("Enter name and percentage: ");
-    scanf(" %49[^\n]", new->name);
+    scanf(" %19[^\n]", new->name);
     scanf("%f", &new->percentage);
     roll = 1;
     temp = *ptr;

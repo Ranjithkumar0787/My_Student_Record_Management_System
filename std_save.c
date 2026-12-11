@@ -1,13 +1,16 @@
-
 #include "student.h"
 void save_records(SLL *ptr)
 {
     SLL *temp;
     FILE *fp = fopen("student.dat", "w");
+    if(fp==NULL){
+    printf("FIle not found");
+    return;
+    } 
     temp = ptr;
     while (temp)
     {
-        fprintf(fp, "%d  %f  %s\n",
+        fprintf(fp, "%d|%f|%s\n",
                 temp->rollno,
                 temp->percentage,
                 temp->name);
@@ -22,12 +25,19 @@ void load_records(SLL **ptr)
     SLL *new, *last;
     FILE *fp;
     fp = fopen("student.dat", "r");
-    if (fp == NULL)
-        return;
+    if(fp==NULL){
+    printf("FIle not found");
+    return;
+    }
     while (1)
     {
-        new = malloc(sizeof(SLL));
-        if (fscanf(fp, "%d  %f  %s",
+    new = malloc(sizeof(SLL));
+    if (new == NULL)
+    {
+    printf("Memory allocation failed\n");
+    break;
+    }  
+        if (fscanf(fp, "%d|%f|%19[^\n]",
                    &new->rollno,
                    &new->percentage,
                    new->name) != 3)

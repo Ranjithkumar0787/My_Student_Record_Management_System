@@ -51,9 +51,10 @@ void modify_student(SLL *ptr)
         while (temp)
         {
             if (temp->rollno == roll &&
-                ((ch == 'N' || ch == 'n' && strcmp(temp->name, name) == 0) ||
-                 (ch == 'P' || ch == 'p' && temp->percentage == percentage)))
+                ((ch == 'N' || ch == 'n') && strcmp(temp->name, name) == 0 ||
+                 (ch == 'P' || ch == 'p') && temp->percentage == percentage)){
                 break;
+}
             temp = temp->next;
         }
     }
@@ -67,7 +68,7 @@ void modify_student(SLL *ptr)
     printf("Name: %s\n", temp->name);
     printf("Percentage: %.2f\n", temp->percentage);
     printf("\nEnter new name: ");
-    scanf("%s", temp->name);
+    scanf("%19[^\n]", temp->name);
     printf("Enter new percentage: ");
     scanf("%f", &temp->percentage);
     printf("Record modified successfully!\n");
