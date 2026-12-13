@@ -1,11 +1,15 @@
-
 #include "student.h"
 void modify_student(SLL *ptr)
 {
     SLL *temp;
-    char ch, name[20];
-    int roll;
+    char ch, name[50];
+    int roll,found=0;
     float percentage;
+    if(ptr == NULL)
+    {
+    printf("No student records available\n");
+    return;
+    }
     printf("\nR/r : Search by roll number\n");
     printf("N/n : Search by name\n");
     printf("P/p : Search by percentage\n");
@@ -19,7 +23,7 @@ void modify_student(SLL *ptr)
     else if (ch == 'N' || ch == 'n')
     {
         printf("Enter name: ");
-        scanf("%s", name);
+        scanf(" %49[^\n]", name);
     }
     else if (ch == 'P' || ch == 'p')
     {
@@ -36,12 +40,21 @@ void modify_student(SLL *ptr)
     {
         if ((ch == 'R' || ch == 'r') && temp->rollno == roll)
             break;
-        if ((ch == 'N' || ch == 'n') && strcmp(temp->name, name) == 0)
+        if ((ch == 'N' || ch == 'n') && strcmp(temp->name, name) == 0){
             printf("%d\t%s\t%.2f\n", temp->rollno, temp->name, temp->percentage);
-        if ((ch == 'P' || ch == 'p') && temp->percentage == percentage)
+found=1;
+}
+        if ((ch == 'P' || ch == 'p') && temp->percentage == percentage){
             printf("%d\t%s\t%.2f\n", temp->rollno, temp->name, temp->percentage);
+found=1;
+}
         temp = temp->next;
     }
+        if ((ch == 'N' || ch == 'n' || ch == 'P' || ch == 'p') && found == 0)
+{
+    printf("Student not found!\n");
+    return;
+}
 
     if (ch != 'R' && ch != 'r')
     {
@@ -51,8 +64,8 @@ void modify_student(SLL *ptr)
         while (temp)
         {
             if (temp->rollno == roll &&
-                ((ch == 'N' || ch == 'n') && strcmp(temp->name, name) == 0 ||
-                 (ch == 'P' || ch == 'p') && temp->percentage == percentage)){
+    (((ch == 'N' || ch == 'n') && strcmp(temp->name, name) == 0) ||
+     ((ch == 'P' || ch == 'p') && temp->percentage == percentage))){
                 break;
 }
             temp = temp->next;
@@ -68,9 +81,14 @@ void modify_student(SLL *ptr)
     printf("Name: %s\n", temp->name);
     printf("Percentage: %.2f\n", temp->percentage);
     printf("\nEnter new name: ");
-    scanf("%19[^\n]", temp->name);
+    scanf(" %49[^\n]", temp->name);
     printf("Enter new percentage: ");
-    scanf("%f", &temp->percentage);
+    l:scanf("%f", &temp->percentage);
+    if(temp->percentage>100||temp->percentage<0){
+printf("Invalid percentage\n");
+printf("Enter new percentage: ");
+goto l;
+}
     printf("Record modified successfully!\n");
 }
 

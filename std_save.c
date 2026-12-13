@@ -37,7 +37,7 @@ void load_records(SLL **ptr)
     printf("Memory allocation failed\n");
     break;
     }  
-        if (fscanf(fp, "%d|%f|%19[^\n]",
+        if (fscanf(fp, "%d|%f|%49[^\n]",
                    &new->rollno,
                    &new->percentage,
                    new->name) != 3)

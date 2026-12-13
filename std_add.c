@@ -1,6 +1,4 @@
-
 #include "student.h"
-
 void add_student(SLL **ptr)
 {
     SLL *new, *last, *temp;
@@ -11,16 +9,31 @@ void add_student(SLL **ptr)
     return;
 }
     printf("Enter name and percentage: ");
-    scanf(" %19[^\n]", new->name);
-    scanf("%f", &new->percentage);
+    scanf(" %49[^\n]", new->name);
+    l:scanf("%f", &new->percentage);
+    if(new->percentage>100 || new->percentage<0){
+    printf("invalid mark\n");
+    printf("enter valid mark=");
+    goto l;
+    }
     roll = 1;
+while(1)
+{
     temp = *ptr;
-    while (temp)
+
+    while(temp)
     {
-        if (temp->rollno >= roll)
-            roll = temp->rollno + 1;
+        if(temp->rollno == roll)
+            break;
+
         temp = temp->next;
     }
+
+    if(temp == NULL)
+        break;
+
+    roll++;
+}
     new->rollno = roll;
     new->next = 0;
     if (*ptr == 0)
