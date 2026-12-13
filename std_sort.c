@@ -61,13 +61,11 @@ void reverse_list(SLL **ptr)
     SLL *prev = 0;
     SLL *p1 = *ptr;
     SLL *p2;
-
     if (*ptr ==0)
     {
         printf("No records found!\n");
         return;
     }
-
     while (p1)
     {
         p2=p1->next;
@@ -75,8 +73,6 @@ void reverse_list(SLL **ptr)
         prev =p1;
         p1=p2;
     }
-
     *ptr = prev;
-
     printf("List reversed successfully!\n");
 }
