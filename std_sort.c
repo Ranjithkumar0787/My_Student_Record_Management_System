@@ -2,7 +2,7 @@
 void sort_students(SLL **ptr)
 {
     int i, j;
-    SLL *p1, *p2;
+    SLL *p2,*p1;
     SLL t;
     char ch;
     if (*ptr == 0)

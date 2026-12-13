@@ -72,7 +72,7 @@ void exit_program(SLL **ptr)
     {
         save_records(*ptr);
     }
-    else if (ch=='E'||ch=='e')
+    else if (ch=='e'||ch=='E')
     {
         printf("exiting without saving!\n");
     }
